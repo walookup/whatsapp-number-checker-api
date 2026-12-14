@@ -8,6 +8,8 @@ Confirm whether a number is registered on WhatsApp — useful for checking a con
 - **Get an API key:** https://walookup.com/register?utm_source=github&utm_medium=referral&utm_campaign=walookup_whatsapp-number-checker-api
 - **Pricing:** https://walookup.com/pricing
 
+Read `data.registered` for one number. In an ordered list, read `registered` only if `exists` is true. A registration result cannot establish ownership, consent or reachability.
+
 ## Products in this repository
 
 | Product | Code | How it runs | Input | Product page |
@@ -24,7 +26,7 @@ Confirm whether a number is registered on WhatsApp — useful for checking a con
 curl -X POST "https://api.walookup.com/api/v1/check" \
   -H "X-API-Key: sk_your_api_key" \
   -H "Content-Type: application/json" \
-  -d '{ "service_type": "ws", "identifier": "+12025550101" }'
+  -d '{ "service_type": "ws", "identifier": "+12135550164" }'
 ```
 
 **Registered**
@@ -35,7 +37,7 @@ curl -X POST "https://api.walookup.com/api/v1/check" \
   "msg": "ok",
   "data": {
     "service_type": "ws",
-    "identifier": "+12025550101",
+    "identifier": "+12135550164",
     "registered": true
   }
 }
@@ -49,7 +51,7 @@ curl -X POST "https://api.walookup.com/api/v1/check" \
   "msg": "ok",
   "data": {
     "service_type": "ws",
-    "identifier": "+12025550102",
+    "identifier": "+12135550101",
     "registered": false
   }
 }
@@ -67,7 +69,7 @@ Send 1–100 numbers with one `service_type`. Results keep the input order and e
 curl -X POST "https://api.walookup.com/api/v1/batch-check" \
   -H "X-API-Key: sk_your_api_key" \
   -H "Content-Type: application/json" \
-  -d '{ "service_type": "ws", "identifiers": ["+12025550101", "+12025550102", "12345"] }'
+  -d '{ "service_type": "ws", "identifiers": ["+12135550164", "+12135550101", "12345"] }'
 ```
 
 ```json
@@ -81,12 +83,12 @@ curl -X POST "https://api.walookup.com/api/v1/batch-check" \
     "failed": 1,
     "results": [
       {
-        "identifier": "+12025550101",
+        "identifier": "+12135550164",
         "exists": true,
         "registered": true
       },
       {
-        "identifier": "+12025550102",
+        "identifier": "+12135550101",
         "exists": true,
         "registered": false
       },
@@ -168,4 +170,4 @@ Process only identifiers you are authorized to check and follow applicable priva
 
 ---
 
-*Last reviewed: 2026-11-30 · Maintained by WA Lookup.*
+*Last reviewed: 2026-12-14 · Maintained by WA Lookup.*
